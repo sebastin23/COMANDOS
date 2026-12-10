@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guía de comandos de Alya</title>
+<meta name="claude:search" content="Guía visual en español de los comandos del bot de WhatsApp Alya. Se puede buscar un comando y ver, por categorías, para qué sirve y cómo se escribe. Diseño rosa con tarjetas desplegables, parecido a un menú de ayuda de bot.">
+<style>
+:root{--bg:#fdf6f9;--card:#fff;--tx:#241a1f;--tx2:#6b5a62;--bd:#f0d9e3;--ac:#d6477f;--acbg:#fbe3ee;--code:#f6edf1;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1317;--card:#261a20;--tx:#f5e9ee;--tx2:#b9a3ad;--bd:#3d2a33;--ac:#f07aa8;--acbg:#4a2335;--code:#33232b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1317;--card:#261a20;--tx:#f5e9ee;--tx2:#b9a3ad;--bd:#3d2a33;--ac:#f07aa8;--acbg:#4a2335;--code:#33232b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+main{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:26px;margin:0 0 4px}
+.sub{color:var(--tx2);margin:0 0 16px;font-size:15px}
+#q{width:100%;padding:12px 14px;font-size:16px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);margin-bottom:12px}
+#q:focus{outline:2px solid var(--ac)}
+.tips{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:16px}
+.tip{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;font-size:14px}
+.tip b{display:block;color:var(--ac);margin-bottom:2px}
+.warn{background:var(--acbg)}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin-bottom:10px;overflow:hidden}
+summary{cursor:pointer;padding:14px;font-weight:600;display:flex;justify-content:space-between;align-items:center;list-style:none;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary small{font-weight:400;color:var(--tx2)}
+.how{padding:0 14px 10px;color:var(--tx2);font-size:14px}
+.row{padding:10px 14px;border-top:1px solid var(--bd)}
+.row code{display:inline-block;background:var(--code);color:var(--ac);padding:2px 8px;border-radius:6px;font-size:13px;font-weight:600;word-break:break-word}
+.row p{margin:4px 0 0;font-size:14px}
+#none{display:none;text-align:center;color:var(--tx2);padding:24px}
+footer{color:var(--tx2);font-size:13px;margin-top:20px}
+</style>
+</head>
+<body>
+<main>
+<h1>Guía de comandos de Alya</h1>
+<p class="sub">Busca un comando o abre una categoría para ver cómo se usa.</p>
+<input id="q" type="search" placeholder="Busca, por ejemplo: sticker, daily, kick" aria-label="Buscar comando">
+<div class="tips">
+<div class="tip"><b>Cómo se escriben</b>Empiezan por punto. <code>&lt;algo&gt;</code> es obligatorio y <code>[algo]</code> opcional. Donde pone @usuario, etiqueta a la persona o responde a su mensaje.</div>
+<div class="tip"><b>Antes de empezar</b>Para comandos de grupo el bot debe ser admin. Los módulos se activan con <code>.economia on</code>, <code>.gacha on</code> y <code>.pokes on</code>.</div>
+<div class="tip warn"><b>Ojo con tu número</b>No uses <code>.code</code> ni <code>.qr</code> si no quieres vincular tu WhatsApp: ahí está el riesgo de baneo. La categoría para adultos no está incluida.</div>
+</div>
+<div id="list"></div>
+<div id="none">No hay comandos con ese texto.</div>
+<footer>Son unos 989 comandos en total; aquí están los más útiles de cada categoría. El resto lo ves con <code>.menu</code> en WhatsApp.</footer>
+</main>
+<script>
+var C=[
+["Descargas","Pegas un enlace o escribes lo que buscas y el bot manda el vídeo o el audio.",
+".tiktok <url|búsqueda>|Descarga un vídeo de TikTok.\n.tiktokmp3 <url>|Saca solo el audio de un TikTok.\n.instagram <url>|Descarga vídeos y reels de Instagram.\n.facebook <url>|Descarga vídeos de Facebook.\n.twitter <url>|Descarga vídeos de X/Twitter.\n.play <canción|url>|Audio de YouTube.\n.play2 <vídeo|url>|Vídeo de YouTube.\n.spotify <canción|url>|Audio de Spotify.\n.mediafire <url>|Archivos de MediaFire."],
+["IA","Conversa con una IA o crea imágenes y canciones a partir de un texto.",
+".alya <texto>|Charla con la IA de Alya.\n.ia <pregunta>|Pregunta a ChatGPT.\n.imagine <descripción>|Genera una imagen. Ejemplo: .imagine huevos con jamón, foto realista\n.iaedit <descripción>|Edita una imagen (envíala o responde a ella).\n.stickerai <descripción>|Crea un sticker con IA.\n.suno <letra>|Crea una canción con IA.\n.alyamex / .alyaar / .alyaco|Alya habla al estilo de México, Argentina o Colombia."],
+["Stickers","Envías o respondes a una imagen o vídeo y el bot lo convierte en sticker.",
+".sticker [pack|autor]|Convierte imagen o vídeo en sticker.\n.s2|Vídeo de hasta 20 s a sticker con sonido.\n.brat <texto>|Sticker estilo brat con tu texto.\n.toimg|Vuelve imagen un sticker.\n.setmeta <pack|autor>|Define el nombre de tus stickers.\n.newpack <nombre>|Crea un paquete.\n.addsticker|Añade un sticker a un paquete.\n.getpack <paquete>|Descarga un paquete.\n.packlist|Lista tus paquetes."],
+["Utilidades","Herramientas rápidas para imágenes, textos y webs.",
+".translate <idioma> <texto>|Traduce un texto.\n.removebg|Quita el fondo de una imagen.\n.hd|Mejora la calidad de una imagen.\n.resize <ancho> <alto>|Cambia el tamaño de una imagen.\n.ssweb <url>|Captura de una página web.\n.qrcode <url>|Genera un código QR.\n.shazam|Reconoce una canción de un audio o vídeo.\n.lyrics <canción>|Busca la letra.\n.tomp3|Pasa un vídeo a audio.\n.tourl|Convierte una imagen en enlace.\n.getpic @usuario|Foto de perfil de alguien.\n.afk [motivo]|Avisa de que estás ausente.\n.say <texto>|El bot repite lo que escribas."],
+["Economía","Ganas coins con acciones que tienen tiempo de espera, y las gastas, guardas o apuestas.",
+".daily / .weekly / .monthly|Recompensas por tiempo.\n.work|Trabaja y gana coins.\n.balance [@usuario]|Mira tu dinero.\n.deposit <cantidad|all>|Guarda coins en el banco.\n.withdraw <cantidad|all>|Saca coins del banco.\n.mine / .fish / .hunt / .adventure|Formas de ganar coins.\n.casino <cantidad>|Apuesta en el casino.\n.rt <cantidad> <red|black|green>|Ruleta de colores.\n.slot <cantidad>|Tragaperras.\n.coinflip <cantidad>|Cara o cruz.\n.steal @usuario|Intenta robar coins.\n.negocio <1-3>|Compra un negocio que produce solo; cobra con .cobrar.\n.credito / .pagar / .deuda|Préstamos del banco.\n.baltop|Ranking global.\n.waittimes|Tus tiempos de espera."],
+["Juegos","Minijuegos solo o contra otros. Algunos dan coins.",
+".trivia|Responde antes que nadie.\n.ahorcado|Adivina la palabra letra a letra.\n.akinator|Piensa un personaje y Akinator lo adivina.\n.adivina|Adivina el Pokémon oculto.\n.adivinadb|Adivina el personaje de Dragon Ball.\n.blackjack <apuesta>|Acércate a 21 sin pasarte.\n.ttt @usuario [apuesta]|3 en raya contra otra persona.\n.uno [apuesta]|Uno de 2 a 6 jugadores; las cartas llegan por privado.\n.quicktap|El primero en escribir la palabra gana."],
+["Gacha","Sale una waifu con valor, la reclamas y la coleccionas en tu harem.",
+".rw|Sale una waifu aleatoria.\n.c <waifu>|Reclama la waifu que salió.\n.harem|Mira las que tienes.\n.winfo <waifu>|Información de una waifu.\n.wimage <waifu>|Imagen de una waifu.\n.sell <waifu> <precio>|Ponla en venta.\n.wshop|Tienda de waifus.\n.buyc <waifu>|Compra una de la tienda.\n.trade <tuya> / <suya>|Intercambia waifus.\n.givechar @usuario <waifu>|Regala una waifu.\n.robwaifu @usuario|Intenta robar una.\n.vote <waifu>|Sube su valor.\n.gtop|Top de coleccionistas."],
+["Pokémon","Aparecen Pokémon salvajes: los atrapas, entrenas, evolucionas y combates con ellos.",
+".pguia|Guía rápida para empezar.\n.pokemon|Hace aparecer uno salvaje.\n.atrapar [super|ultra|master]|Lanza una Poké Ball.\n.entrenar <pokémon>|Gana XP.\n.alimentar <pokémon>|Dale de comer.\n.evo <pokémon>|Evoluciona si cumple el requisito.\n.mega <pokémon>|Megaevolución en el próximo combate.\n.pcurar <pokémon>|Cúralo con una poción.\n.pvp @usuario <pokémon>|Combate contra otro entrenador.\n.salvaje <pokémon>|Pelea contra uno salvaje.\n.mercado / .pvender|Compra y vende Pokémon.\n.ptienda|Pokémart: bolas, comida y piedras.\n.pokedex|Tu progreso.\n.pdiario|Premio diario con racha."],
+["Anime","Acciones con GIF anime hacia otra persona. Si no mencionas a nadie, es para ti.",
+".hug / .pat / .cuddle / .handhold @usuario|Abrazar, acariciar, acurrucarse, tomar de la mano.\n.kiss / .kisscheek / .blowkiss @usuario|Besos.\n.slap / .punch / .bonk / .bite @usuario|Bromas de golpes.\n.happy / .sad / .angry / .cry / .laugh|Emociones.\n.blush / .shy / .smug / .pout|Más emociones.\n.dance / .sing / .run / .jump / .walk|Movimiento.\n.sleep / .eat / .coffee / .gaming / .draw|Actividades.\n.wave / .highfive / .clap / .wink|Saludos y gestos."],
+["Grupo","Administración: bienvenidas, enlaces, advertencias, expulsar y cerrar. El bot debe ser admin.",
+".welcome on|off|Bienvenida automática.\n.goodbye on|off|Despedida automática.\n.setwelcome / .setbye|Personaliza esos mensajes.\n.antilink on|off|Borra enlaces de grupos y canales.\n.antistatus on|off|Borra estados que mencionen al grupo.\n.adminonly on|off|Solo admins usan comandos.\n.bot on|off|Enciende o apaga el bot en este grupo.\n.close / .open|Cierra o abre el grupo; solo admins escriben si está cerrado.\n.horario <cierre> <apertura>|Cierra y abre solo a ciertas horas.\n.tag <texto>|Menciona a todos.\n.kick @usuario|Expulsa a alguien.\n.promote / .demote @usuario|Da o quita admin.\n.warn @usuario <razón>|Pone una advertencia; .warns las ve.\n.mute / .unmute @usuario|Borra los mensajes de alguien.\n.setgpname / .setgpdesc|Cambia nombre y descripción.\n.link / .revoke|Muestra o restablece el enlace de invitación.\n.economia / .gacha / .pokes on|off|Activa esos módulos."],
+["Perfil","Tu ficha dentro del bot.",
+".perfil [@usuario]|Muestra un perfil.\n.level|Tu nivel y progreso.\n.setdesc <texto>|Pone tu descripción.\n.setbirth <día/mes/año>|Pone tu cumpleaños.\n.setgenre <hombre|mujer>|Pone tu género.\n.sethobby|Pone tu pasatiempo.\n.marry @usuario|Pide matrimonio.\n.divorce|Te divorcias."],
+["Búsqueda","Escribes lo que quieres encontrar después del comando.",
+".wiki <tema>|Busca en Wikipedia.\n.imagen <texto>|Imágenes de Google.\n.pinterest <texto>|Imágenes de Pinterest.\n.ytsearch <texto>|Vídeos de YouTube.\n.ttsearch <texto>|Vídeos de TikTok.\n.imdb <título>|Películas y series.\n.apk <app>|Descarga apps de Aptoide.\n.spotifysearch <texto>|Canciones en Spotify."],
+["Minecraft","Busca mods, shaders y más, y descárgalos con el número que te dé la búsqueda.",
+".mcmods <búsqueda> [versión]|Busca mods.\n.mcshaders <búsqueda>|Busca shaders.\n.mctexturas <búsqueda>|Busca texturas.\n.mcmodpacks <búsqueda>|Busca modpacks.\n.mcplugins <búsqueda>|Plugins para servidores.\n.mcdatapacks <búsqueda>|Datapacks.\n.mcinfo <número>|Detalles de un resultado.\n.mcdl <número>|Lo descarga.\n.mctop|Lo más descargado."],
+["Info","Datos del bot y ayuda.",
+".menu [categoría]|Lista de comandos; con categoría ves solo esa.\n.ping|Velocidad del bot.\n.status|Estado del bot.\n.infobot|Información del socket.\n.invitar <enlace>|Manda tu grupo a los moderadores para que añadan el bot.\n.sug <texto>|Envía una sugerencia al staff."],
+["Sockets","Para quien conecta su propio número como sub-bot. Tiene riesgo de baneo.",
+".sockets|Número de sockets conectados.\n.code / .qr|Vincula tu número. Solo si aceptas el riesgo.\n.logout|Elimina la sesión del bot.\n.self on|off|Hace tu socket privado o público.\n.setprefix <prefijo>|Cambia el prefijo.\n.setbotname <nombre>|Cambia el nombre del bot.\n.setbanner|Cambia el banner del menú.\n.setpfp|Cambia la imagen de perfil.\n.setstatus <texto>|Cambia el estado.\n.setuserlang <es|en>|Tu propio idioma."]
+];
+var L=document.getElementById('list'),Q=document.getElementById('q'),N=document.getElementById('none'),S=[];
+C.forEach(function(c,i){
+ var d=document.createElement('details');
+ var s=document.createElement('summary');
+ var t=document.createElement('span');t.textContent=c[0];
+ var r=c[2].split('\n').map(function(x){return x.split('|')});
+ var m=document.createElement('small');m.textContent=r.length+' comandos';
+ s.appendChild(t);s.appendChild(m);d.appendChild(s);
+ var h=document.createElement('div');h.className='how';h.textContent=c[1];d.appendChild(h);
+ var rows=r.map(function(x){
+  var w=document.createElement('div');w.className='row';
+  var k=document.createElement('code');k.textContent=x[0];
+  var p=document.createElement('p');p.textContent=x[1];
+  w.appendChild(k);w.appendChild(p);d.appendChild(w);
+  return {el:w,txt:(x[0]+' '+x[1]).toLowerCase()};
+ });
+ if(i===0)d.open=true;
+ L.appendChild(d);S.push({d:d,rows:rows,cat:c[0].toLowerCase()});
+});
+Q.addEventListener('input',function(){
+ var v=Q.value.trim().toLowerCase(),any=false;
+ S.forEach(function(s){
+  var n=0;
+  s.rows.forEach(function(r){var ok=!v||r.txt.indexOf(v)>-1||s.cat.indexOf(v)>-1;r.el.style.display=ok?'':'none';if(ok)n++});
+  s.d.style.display=n?'':'none';
+  if(v&&n)s.d.open=true;
+  if(n)any=true;
+ });
+ N.style.display=any?'none':'block';
+});
+</script>
+</body>
+</html>
