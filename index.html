@@ -54,9 +54,7 @@ footer{color:var(--tx2);font-size:13px;margin-top:20px}
 <textarea id="aq" rows="2" placeholder="Ejemplo: ¿cómo funciona .rw?"></textarea>
 <button id="ab" type="button">Preguntar</button>
 <div id="ao"></div>
-<details style="margin-top:10px;border:0;background:none"><summary style="padding:0;font-weight:400;color:var(--tx2);font-size:13px">Ajustes de la IA</summary>
-<input id="au" type="url" placeholder="https://tu-worker.tu-usuario.workers.dev" aria-label="URL del Worker">
-<button id="as" type="button">Guardar URL</button></details></div>
+</div>
 <div id="list"></div>
 <div id="none">No hay comandos con ese texto.</div>
 <footer id="ft">Cada fila muestra el comando con todos sus nombres alternativos (alias), tal como sale en el menú del bot.</footer>
@@ -69,19 +67,18 @@ var fc=0,ftm=0;document.getElementById('ft').addEventListener('click',function()
 document.addEventListener('keydown',function(e){var k=e.key.length===1?e.key.toLowerCase():e.key;if(k===K[ki]){ki++;if(ki===K.length){ki=0;unlock();}}else{ki=(k===K[0])?1:0;}});
 document.addEventListener('touchstart',function(e){tx=e.changedTouches[0].clientX;ty=e.changedTouches[0].clientY;},{passive:true});
 document.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty,a=Math.abs(dx),b=Math.abs(dy),g;if(a<30&&b<30)g='T';else if(a>b)g=dx>0?'R':'L';else g=dy>0?'D':'U';if(g===T[ti]){ti++;if(ti===T.length){ti=0;unlock();}}else{ti=(g===T[0])?1:0;}},{passive:true});
-var AI_URL='https://TU-WORKER.TU-USUARIO.workers.dev'; // <- pon aquí la URL de tu Worker
+var AI_URL='https://aylaia.x-mayor.workers.dev/'; // <- pon aquí la URL de tu Worker
 var hist=[],busy=false;
-try{var sv=localStorage.getItem('aiurl');if(sv)AI_URL=sv;}catch(e){}
 function hasUrl(){return AI_URL&&AI_URL.indexOf('TU-WORKER')===-1;}
-var SYS='Eres el asistente de una guía de comandos del bot de WhatsApp Alya. Los comandos empiezan por punto. Entiende lo que la persona quiere hacer aunque no escriba el nombre exacto del comando, y elige tú el comando adecuado razonando (por ejemplo, si pregunta cómo dar admin a alguien, explica .promote). No repitas respuestas preparadas: explica con tus palabras qué hace, cómo se escribe, qué requisitos tiene (ser admin, tener el módulo activado) y pon un ejemplo. Usa solo los comandos de la lista. Si lo que pide no existe, dilo y sugiere el más parecido sin inventar nada. Español, máximo 8 líneas, texto plano sin Markdown. Si preguntan algo que no tiene que ver con el bot, di que solo ayudas con los comandos.';
 function ctx(){var t=[];C.forEach(function(c){if(c[0].indexOf('NSFW')===0&&!U)return;t.push('## '+c[0]+': '+c[1]);c[2].forEach(function(r){t.push(r[0]+' -> '+r[1])})});return t.join('\n')}
 async function ask(){
  var aq=document.getElementById('aq'),ab=document.getElementById('ab'),ao=document.getElementById('ao');
  var q=aq.value.trim();if(!q||busy)return;
- if(!hasUrl()){ao.textContent='Falta la URL de tu Worker. Ábrela en Ajustes de la IA, pégala y pulsa Guardar URL.';return;}
+ if(!hasUrl()){ao.textContent='La IA todavía no está activada en esta página.';return;}
  busy=true;ab.disabled=true;ao.textContent='Pensando…';
  try{
-  var res=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system:SYS+'\n\n'+ctx(),messages:hist.concat([{role:'user',content:q}]).slice(-8)})});
+  var res=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({context:ctx(),messages:hist.concat([{role:'user',content:q}]).slice(-8)})});
+  if(res.status===429){ao.textContent='Demasiadas preguntas seguidas. Espera un minuto.';busy=false;ab.disabled=false;return;}
   var d=await res.json();
   if(!res.ok||!d.text)throw new Error('fallo');
   ao.textContent=d.text;
@@ -92,13 +89,7 @@ async function ask(){
 }
 document.getElementById('ab').addEventListener('click',ask);
 document.getElementById('aq').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask();}});
-var au=document.getElementById('au');if(hasUrl())au.value=AI_URL;
-document.getElementById('as').addEventListener('click',function(){
- var v=au.value.trim(),ao=document.getElementById('ao');
- if(v.indexOf('https://')!==0){ao.textContent='La URL tiene que empezar por https://';return;}
- AI_URL=v;try{localStorage.setItem('aiurl',v);}catch(e){}
- ao.textContent='URL guardada. Ya puedes preguntar.';
-});
+
 var L=document.getElementById('list'),Q=document.getElementById('q'),N=document.getElementById('none'),S=[];
 C.forEach(function(c,i){
  var d=document.createElement('details');
