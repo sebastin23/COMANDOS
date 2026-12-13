@@ -98,7 +98,7 @@ async function ask(){
   var res=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({context:ctx(q+' '+(hist.length?hist[hist.length-2].content:'')),messages:hist.concat([{role:'user',content:q}]).slice(-8)})});
   if(res.status===429){ao.textContent='Demasiadas preguntas seguidas. Espera un minuto.';busy=false;ab.disabled=false;return;}
   var d=await res.json();
-  if(!res.ok||!d.text)throw new Error('fallo');
+  if(!res.ok||!d.text){ao.textContent='La IA no está disponible ahora. '+(d.error?'('+d.error+(d.upstream?', código '+d.upstream:'')+')':'');busy=false;ab.disabled=false;return;}
   ao.textContent=d.text;
   hist.push({role:'user',content:q},{role:'assistant',content:d.text});
   aq.value='';
